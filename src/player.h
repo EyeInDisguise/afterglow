@@ -6,7 +6,7 @@
 
 class Player {
   public:
-    Player(Screen &screen, Link &link, bool images) : s_(screen), l_(link), images_(images), cover_(images), halo_(100, false) {}
+    Player(Screen &screen, Link &link, bool images) : s_(screen), l_(link), images_(images), cover_(images), halo_(100) {}
 
     Visuals::Kind visual = Visuals::Ridges;
 

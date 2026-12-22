@@ -80,7 +80,7 @@ class Halo {
     static constexpr int LEVELS = 12, SIZE = 80;
     static constexpr float REACH = .42f; // how far the light goes beyond the edge, in sizes of the thing itself
 
-    Halo(int firstId, bool round) : first_(firstId), round_(round) {}
+    explicit Halo(int firstId) : first_(firstId) {}
 
     /// The pictures for a colour. Send this once, and again when the colour changes.
     std::string send(Color c) {
@@ -94,13 +94,9 @@ class Halo {
         float power = float(level) / LEVELS, half = .5f / (1 + 2 * REACH);
         for (int y = 0; y < SIZE; y++) {
             for (int x = 0; x < SIZE; x++) {
-                float dx = std::fabs((x + .5f) / SIZE - .5f), dy = std::fabs((y + .5f) / SIZE - .5f), outside;
-                if (round_) {
-                    outside = std::max(0.f, std::hypot(dx, dy) - half);
-                } else {
-                    float r = half * .12f, qx = std::max(dx - half + r, 0.f), qy = std::max(dy - half + r, 0.f);
-                    outside = std::max(0.f, std::hypot(qx, qy) - r);
-                }
+                float dx = std::fabs((x + .5f) / SIZE - .5f), dy = std::fabs((y + .5f) / SIZE - .5f);
+                float r = half * .12f; // how round the corners are
+                float outside = std::max(0.f, std::hypot(std::max(dx - half + r, 0.f), std::max(dy - half + r, 0.f)) - r);
                 float far = outside / (.5f - half);                  // 0 at the thing, 1 at the edge of the picture
                 float light = std::exp(-far * (3.6f - 1.6f * power)) * std::pow(clamp01(1 - far), 2.f);
                 uint8_t *p = &px[(size_t(y) * SIZE + size_t(x)) * 4];
@@ -147,6 +143,5 @@ class Halo {
 
   private:
     int first_;
-    bool round_;
     Placing now_;
 };
