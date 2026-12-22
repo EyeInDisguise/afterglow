@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key><string>local.afterglow.helper</string>
+	<key>CFBundleName</key><string>Afterglow</string>
+	<key>CFBundleExecutable</key><string>afterglow-helper</string>
+	<key>CFBundlePackageType</key><string>APPL</string>
+	<key>CFBundleShortVersionString</key><string>1.0</string>
+	<key>LSMinimumSystemVersion</key><string>14.4</string>
+	<key>LSUIElement</key><true/>
+	<key>NSAppleEventsUsageDescription</key><string>Shows the song in your terminal and gives you play, next and volume there.</string>
+	<key>NSAudioCaptureUsageDescription</key><string>Listens to Spotify while the player is open, to draw the sound. Nothing is recorded.</string>
+</dict>
+</plist>
